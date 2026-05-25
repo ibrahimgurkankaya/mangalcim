@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Mangalcım | Aydın'ın En İyi Mangal Salonu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar" id="mainNav">
+    <div class="nav-container">
+        <a class="navbar-brand" href="/">
+            <i class="fas fa-fire"></i>
+            <span>Mangalcım</span>
+        </a>
+        <button class="nav-toggle" id="navToggle">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="/" class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "active" : "")">Ana Sayfa</a></li>
+            <li><a href="/Home/Menu" class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Menu" ? "active" : "")">Menü</a></li>
+            <li><a href="/Home/Gallery" class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Gallery" ? "active" : "")">Galeri</a></li>
+            <li><a href="/Home/About" class="@(ViewContext.RouteData.Values["action"]?.ToString() == "About" ? "active" : "")">Hakkımızda</a></li>
+            <li><a href="/Home/Contact" class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Contact" ? "active" : "")">İletişim</a></li>
+            <li><a href="tel:+905001234567" class="nav-phone"><i class="fas fa-phone"></i> Rezervasyon</a></li>
+        </ul>
+    </div>
+</nav>
+
+@RenderBody()
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-col">
+            <div class="footer-brand">
+                <i class="fas fa-fire"></i> Mangalcım
+            </div>
+            <p>Aydın'ın en lezzetli mangal deneyimi. Taze malzemeler, ustaca pişirme, unutulmaz tatlar.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>Hızlı Bağlantılar</h4>
+            <ul>
+                <li><a href="/Home/Menu">Menümüz</a></li>
+                <li><a href="/Home/Gallery">Galeri</a></li>
+                <li><a href="/Home/About">Hakkımızda</a></li>
+                <li><a href="/Home/Contact">İletişim</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>İletişim</h4>
+            <p><i class="fas fa-map-marker-alt"></i> Efeler, Aydın, Türkiye</p>
+            <p><i class="fas fa-phone"></i> +90 (256) 123 45 67</p>
+            <p><i class="fas fa-envelope"></i> info@mangalcim.com</p>
+            <p><i class="fas fa-clock"></i> Her gün 11:00 - 23:00</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; @DateTime.Now.Year Mangalcım - Tüm hakları saklıdır. | Aydın'ın En İyi Mangal Salonu</p>
+    </div>
+</footer>
+
+<script src="~/js/site.js" asp-append-version="true"></script>
+</body>
+</html>

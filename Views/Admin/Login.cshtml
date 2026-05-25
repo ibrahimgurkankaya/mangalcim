@@ -1,0 +1,48 @@
+@{
+    ViewData["Title"] = "Admin Girişi";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Girişi - Mangalcım</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+</head>
+<body class="login-body">
+<div class="login-container">
+    <div class="login-card">
+        <div class="login-brand">
+            <i class="fas fa-fire"></i>
+            <h1>Mangalcım</h1>
+            <p>Admin Paneli</p>
+        </div>
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-error">
+                <i class="fas fa-exclamation-triangle"></i> @ViewBag.Error
+            </div>
+        }
+        <form method="post" action="/Admin/Login">
+            <div class="form-group">
+                <label><i class="fas fa-user"></i> Kullanıcı Adı</label>
+                <input type="text" name="username" placeholder="Kullanıcı adınız" required />
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-lock"></i> Şifre</label>
+                <input type="password" name="password" placeholder="Şifreniz" required />
+            </div>
+            <button type="submit" class="btn-login">
+                <i class="fas fa-sign-in-alt"></i> Giriş Yap
+            </button>
+        </form>
+        <div class="login-footer">
+            <a href="/"><i class="fas fa-arrow-left"></i> Siteye Dön</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

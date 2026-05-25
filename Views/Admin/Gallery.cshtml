@@ -1,0 +1,49 @@
+@model List<MangalcimWeb.Models.GalleryImage>
+@{
+    ViewData["Title"] = "Galeri Yönetimi";
+    Layout = "_AdminLayout";
+}
+
+<!-- Upload Form -->
+<div class="form-card" style="margin-bottom:2rem">
+    <h3 style="margin-bottom:1.2rem;color:var(--accent)"><i class="fas fa-plus-circle"></i> Yeni Fotoğraf Ekle</h3>
+    <form method="post" action="/Admin/AddGallery" enctype="multipart/form-data">
+        <div class="form-row">
+            <div class="form-group">
+                <label><i class="fas fa-tag"></i> Başlık</label>
+                <input type="text" name="title" placeholder="Fotoğraf başlığı..." required />
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-image"></i> Fotoğraf *</label>
+                <input type="file" name="imageFile" accept="image/*" required />
+            </div>
+        </div>
+        <button type="submit" class="btn-admin-primary">
+            <i class="fas fa-upload"></i> Fotoğraf Yükle
+        </button>
+    </form>
+</div>
+
+<!-- Gallery Grid -->
+<div class="admin-gallery-grid">
+    @foreach (var image in Model)
+    {
+        <div class="admin-gallery-item">
+            <img src="@image.ImageUrl" alt="@image.Title"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+            <div class="gallery-error-fallback" style="display:none">
+                <i class="fas fa-image"></i>
+            </div>
+            <div class="admin-gallery-info">
+                <span>@image.Title</span>
+                <form method="post" action="/Admin/DeleteGallery"
+                      onsubmit="return confirm('Bu fotoğrafı silmek istediğinizden emin misiniz?')">
+                    <input type="hidden" name="id" value="@image.Id" />
+                    <button type="submit" class="btn-table btn-delete">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    }
+</div>

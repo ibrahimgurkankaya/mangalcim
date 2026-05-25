@@ -1,0 +1,73 @@
+@model List<MangalcimWeb.Models.Product>
+@{
+    ViewData["Title"] = "Ürün Yönetimi";
+    Layout = "_AdminLayout";
+}
+
+<div class="admin-toolbar">
+    <a href="/Admin/AddProduct" class="btn-admin-primary">
+        <i class="fas fa-plus"></i> Yeni Ürün Ekle
+    </a>
+</div>
+
+<div class="admin-table-wrapper">
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Ürün Adı</th>
+                <th>Kategori</th>
+                <th>Fiyat</th>
+                <th>Durum</th>
+                <th>Eklenme Tarihi</th>
+                <th>İşlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var product in Model)
+            {
+                <tr class="@(!product.IsActive ? "row-inactive" : "")">
+                    <td>@product.Id</td>
+                    <td>
+                        <div class="product-name-cell">
+                            @if (product.ImageUrl != null)
+                            {
+                                <img src="@product.ImageUrl" alt="@product.Name" class="table-thumb" />
+                            }
+                            else
+                            {
+                                <div class="table-thumb-placeholder"><i class="fas fa-drumstick-bite"></i></div>
+                            }
+                            <span>@product.Name</span>
+                        </div>
+                    </td>
+                    <td><span class="badge-category">@product.Category</span></td>
+                    <td><strong>@product.Price.ToString("N0") ₺</strong></td>
+                    <td>
+                        <span class="badge @(product.IsActive ? "badge-active" : "badge-inactive")">
+                            @(product.IsActive ? "Aktif" : "Pasif")
+                        </span>
+                    </td>
+                    <td>@product.CreatedAt.ToString("dd.MM.yyyy")</td>
+                    <td>
+                        <div class="table-actions">
+                            <form method="post" action="/Admin/ToggleProduct" style="display:inline">
+                                <input type="hidden" name="id" value="@product.Id" />
+                                <button type="submit" class="btn-table btn-toggle" title="@(product.IsActive ? "Pasif Yap" : "Aktif Yap")">
+                                    <i class="fas @(product.IsActive ? "fa-eye-slash" : "fa-eye")"></i>
+                                </button>
+                            </form>
+                            <form method="post" action="/Admin/DeleteProduct" style="display:inline"
+                                  onsubmit="return confirm('@product.Name ürününü silmek istediğinizden emin misiniz?')">
+                                <input type="hidden" name="id" value="@product.Id" />
+                                <button type="submit" class="btn-table btn-delete" title="Sil">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,138 @@
+@model List<MangalcimWeb.Models.Product>
+@{
+    ViewData["Title"] = "Ana Sayfa";
+    Layout = "_Layout";
+}
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <div class="hero-badge"><i class="fas fa-fire"></i> Aydın'ın En Lezzetli Mangalı</div>
+        <h1>Mangalcım'a<br><span class="accent">Hoş Geldiniz</span></h1>
+        <p>Taze malzemeler, kor ateşinde ustaca pişirilmiş etler ve eşsiz Türk mangal lezzeti. Her lokmada bir keyif!</p>
+        <div class="hero-buttons">
+            <a href="/Home/Menu" class="btn-primary"><i class="fas fa-utensils"></i> Menüyü İncele</a>
+            <a href="/Home/Contact" class="btn-outline"><i class="fas fa-phone"></i> Rezervasyon Yap</a>
+        </div>
+        <div class="hero-stats">
+            <div class="stat"><span>10+</span><p>Yıllık Deneyim</p></div>
+            <div class="stat"><span>50+</span><p>Özel Tarif</p></div>
+            <div class="stat"><span>1000+</span><p>Mutlu Müşteri</p></div>
+        </div>
+    </div>
+    <div class="hero-scroll">
+        <a href="#features"><i class="fas fa-chevron-down"></i></a>
+    </div>
+</section>
+
+<!-- Features -->
+<section class="features" id="features">
+    <div class="container">
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-fire"></i></div>
+                <h3>Kor Ateşi</h3>
+                <p>Geleneksel mangal yöntemiyle kor ateşinde pişirilen etler</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-leaf"></i></div>
+                <h3>Taze Malzeme</h3>
+                <p>Günlük temin edilen taze, kaliteli et ve sebzeler</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-award"></i></div>
+                <h3>Usta Eller</h3>
+                <p>10 yıllık tecrübeli ustalarımız her tabağa özen gösterir</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <h3>Aydın Merkez</h3>
+                <p>Kolay ulaşılabilir konumumuzla hizmetinizdeyiz</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Products -->
+<section class="featured-products">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-badge"><i class="fas fa-fire"></i> Öne Çıkanlar</span>
+            <h2>En Çok Sevilen <span class="accent">Lezzetler</span></h2>
+            <p>Müşterilerimizin en çok beğendiği özel tariflerimiz</p>
+        </div>
+        <div class="products-grid">
+            @foreach (var product in Model)
+            {
+                <div class="product-card">
+                    <div class="product-image">
+                        @if (product.ImageUrl != null)
+                        {
+                            <img src="@product.ImageUrl" alt="@product.Name" />
+                        }
+                        else
+                        {
+                            <div class="product-placeholder">
+                                <i class="fas fa-drumstick-bite"></i>
+                            </div>
+                        }
+                        <div class="product-category">@product.Category</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>@product.Name</h3>
+                        <p>@product.Description</p>
+                        <div class="product-footer">
+                            <span class="price">@product.Price.ToString("N0") ₺</span>
+                            <a href="/Home/Menu" class="btn-sm">Menüye Git</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="text-center" style="margin-top:2rem">
+            <a href="/Home/Menu" class="btn-primary"><i class="fas fa-list"></i> Tüm Menüyü Gör</a>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="about-preview">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-image">
+                <div class="about-img-placeholder">
+                    <i class="fas fa-fire" style="font-size:5rem;color:var(--accent)"></i>
+                    <p style="color:#fff;margin-top:1rem;font-size:1.2rem">Mangalcım Aydın</p>
+                </div>
+                <div class="about-badge-float">
+                    <i class="fas fa-star"></i>
+                    <span>10+ Yıl<br>Deneyim</span>
+                </div>
+            </div>
+            <div class="about-text">
+                <span class="section-badge"><i class="fas fa-info-circle"></i> Hakkımızda</span>
+                <h2>Mangal Sevgisi ile <span class="accent">Kurulan Lezzet Durağı</span></h2>
+                <p>Mangalcım, Aydın'da yıllar önce mangal aşkıyla başlayan küçük bir işletmenin bugün bölgenin en sevilen et restoranına dönüşmesinin hikayesidir.</p>
+                <p>Kor ateşinde pişen etlerimiz, el yapımı kebaplarımız ve geleneksel Türk mutfağından ilham alan tariflerimizle her ziyaretinizi özel kılıyoruz.</p>
+                <div class="about-features">
+                    <div><i class="fas fa-check-circle"></i> Günlük taze malzeme</div>
+                    <div><i class="fas fa-check-circle"></i> Geleneksel pişirme yöntemi</div>
+                    <div><i class="fas fa-check-circle"></i> Aile dostu ortam</div>
+                    <div><i class="fas fa-check-circle"></i> Uygun fiyat - Yüksek kalite</div>
+                </div>
+                <a href="/Home/About" class="btn-primary">Daha Fazla Bilgi</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Banner -->
+<section class="cta-banner">
+    <div class="cta-overlay"></div>
+    <div class="cta-content">
+        <h2><i class="fas fa-phone"></i> Rezervasyon Yapın</h2>
+        <p>Masanızı önceden ayırtın, özel gününüzü bizimle kutlayın!</p>
+        <a href="tel:+902561234567" class="btn-primary btn-lg">+90 (256) 123 45 67</a>
+    </div>
+</section>

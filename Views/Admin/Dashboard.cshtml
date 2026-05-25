@@ -1,0 +1,50 @@
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "_AdminLayout";
+}
+
+<div class="dashboard-stats">
+    <div class="stat-card">
+        <div class="stat-icon orange"><i class="fas fa-utensils"></i></div>
+        <div class="stat-info">
+            <h3>@ViewBag.ProductCount</h3>
+            <p>Toplam Ürün</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon green"><i class="fas fa-check-circle"></i></div>
+        <div class="stat-info">
+            <h3>@ViewBag.ActiveCount</h3>
+            <p>Aktif Ürün</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon blue"><i class="fas fa-images"></i></div>
+        <div class="stat-info">
+            <h3>@ViewBag.GalleryCount</h3>
+            <p>Galeri Fotoğrafı</p>
+        </div>
+    </div>
+</div>
+
+<div class="dashboard-actions">
+    <h3>Hızlı İşlemler</h3>
+    <div class="action-grid">
+        <a href="/Admin/AddProduct" class="action-card">
+            <i class="fas fa-plus-circle"></i>
+            <span>Yeni Ürün Ekle</span>
+        </a>
+        <a href="/Admin/Products" class="action-card">
+            <i class="fas fa-list"></i>
+            <span>Ürünleri Yönet</span>
+        </a>
+        <a href="/Admin/Gallery" class="action-card">
+            <i class="fas fa-images"></i>
+            <span>Galeriyi Yönet</span>
+        </a>
+        <a href="/" target="_blank" class="action-card">
+            <i class="fas fa-eye"></i>
+            <span>Siteyi Görüntüle</span>
+        </a>
+    </div>
+</div>

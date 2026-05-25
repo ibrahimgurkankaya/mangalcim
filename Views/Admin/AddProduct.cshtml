@@ -1,0 +1,75 @@
+@{
+    ViewData["Title"] = "Yeni Ürün Ekle";
+    Layout = "_AdminLayout";
+}
+
+<div class="form-card">
+    <form method="post" action="/Admin/AddProduct" enctype="multipart/form-data">
+        <div class="form-row">
+            <div class="form-group">
+                <label><i class="fas fa-tag"></i> Ürün Adı *</label>
+                <input type="text" name="Name" placeholder="Örn: Karışık Izgara" required />
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-list"></i> Kategori *</label>
+                <select name="Category" required>
+                    <option value="">-- Kategori Seçin --</option>
+                    <option value="Izgara">Izgara</option>
+                    <option value="Kebap">Kebap</option>
+                    <option value="Et">Et</option>
+                    <option value="Köfte">Köfte</option>
+                    <option value="Pide & Lahmacun">Pide & Lahmacun</option>
+                    <option value="Salata">Salata</option>
+                    <option value="İçecek">İçecek</option>
+                    <option value="Tatlı">Tatlı</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group">
+            <label><i class="fas fa-align-left"></i> Açıklama</label>
+            <textarea name="Description" rows="3" placeholder="Ürün açıklaması..."></textarea>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label><i class="fas fa-lira-sign"></i> Fiyat (₺) *</label>
+                <input type="number" name="Price" placeholder="0" min="0" step="0.01" required />
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-image"></i> Ürün Fotoğrafı</label>
+                <input type="file" name="imageFile" accept="image/*" id="imageInput" />
+            </div>
+        </div>
+        <div id="imagePreview" style="display:none;margin-bottom:1rem">
+            <img id="previewImg" style="max-width:200px;border-radius:8px;border:2px solid var(--accent)" />
+        </div>
+        <div class="form-group">
+            <label><i class="fas fa-toggle-on"></i> Durum</label>
+            <select name="IsActive">
+                <option value="true">Aktif (Menüde Göster)</option>
+                <option value="false">Pasif (Gizle)</option>
+            </select>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn-admin-primary">
+                <i class="fas fa-save"></i> Ürünü Kaydet
+            </button>
+            <a href="/Admin/Products" class="btn-admin-secondary">
+                <i class="fas fa-times"></i> İptal
+            </a>
+        </div>
+    </form>
+</div>
+
+<script>
+document.getElementById('imageInput').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            document.getElementById('previewImg').src = e.target.result;
+            document.getElementById('imagePreview').style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+    }
+});
+</script>
